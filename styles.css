@@ -481,6 +481,69 @@ h1 em {
   padding: 16px;
 }
 
+.live-preview-window {
+  width: min(460px, calc(100% - 24px));
+  height: calc(100% - 24px);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 3;
+  overflow: hidden;
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  background: var(--paper);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  box-shadow: 6px 6px 0 #171815;
+  transform: translate(-50%, calc(-50% + 8px)) scale(0.96);
+  transition: opacity 180ms ease, transform 180ms ease, visibility 180ms ease;
+}
+
+.live-preview-bar {
+  height: 21px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 7px;
+  border-bottom: 1px solid var(--ink);
+  background: var(--paper);
+}
+
+.live-preview-bar i {
+  width: 4px;
+  height: 4px;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+}
+
+.live-preview-bar span {
+  margin-left: 4px;
+  overflow: hidden;
+  color: var(--muted);
+  font: 7px var(--mono);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.live-preview-window iframe {
+  width: 250%;
+  height: 450px;
+  display: block;
+  border: 0;
+  background: var(--paper);
+  transform: scale(0.4);
+  transform-origin: top left;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-card:hover .live-preview-window {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
 .atlas-preview {
   background: #e8ebdf;
 }
@@ -536,7 +599,7 @@ h1 em {
 }
 
 .preview-content strong {
-  position: absolute;
+  position: relative;
   z-index: 1;
   font-size: 24px;
   line-height: 1.05;
@@ -621,22 +684,19 @@ h1 em {
 }
 
 .project-links a,
-.social-links a,
-.resume-link {
+.social-links a {
   color: var(--ink);
   font-size: 11px;
   font-weight: 700;
 }
 
 .project-links a span,
-.social-links a span,
-.resume-link span {
+.social-links a span {
   margin-left: 4px;
 }
 
 .project-links a:hover,
-.social-links a:hover,
-.resume-link:hover {
+.social-links a:hover {
   color: #526b12;
 }
 
@@ -696,11 +756,6 @@ h1 em {
 .social-links {
   display: flex;
   gap: 18px;
-}
-
-.resume-link {
-  padding-bottom: 4px;
-  border-bottom: 1px solid #b6b5ac;
 }
 
 .section-heading {
